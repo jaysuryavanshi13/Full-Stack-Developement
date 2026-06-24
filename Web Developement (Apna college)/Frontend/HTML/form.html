@@ -1,0 +1,255 @@
+                <!-- Action Attribute -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form action="/action.php">
+            <form action="/action">
+            </form>
+            
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Input element -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+             <!-- For text or any information -->
+                <input type="text">
+             <!-- For Password or any Sensitive information -->   
+                <input type="password">
+                <!-- For Numbers or Integer -->
+                <input type="number">
+                <!-- For Time -->
+                <input type="time">
+                <!-- For Color -->
+                <input type="color">
+                <!-- And Many More -->
+            </form>
+            
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Placeholder Attribute -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <input type="text" placeholder="Enter your name">
+                <input type="email" placeholder="Enter your email">
+            </form>
+            
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Label  -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <label>
+                     Enter your username:
+                    <input type="text" placeholder="username">
+                </label>
+                    <!-- Classical Approach (Most used) -->
+                <label for="email"> Enter your email:</label>
+                    <input type="Email" id="email" placeholder="email">
+            </form>
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Button Element  -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <button type="submit">Submit</button>
+                <button type="reset">Reset or refresh</button>
+                <button type="button">Click Me!</button>
+             <!-- OR with input element -->
+                <input type="submit">
+                <input type="submit" value="click me!"> 
+            </form> 
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Name Attribute  -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form action="server">
+                <!-- See on url when form is submitted -->
+            <input type="text" placeholder="enter name" id="username" name="username"> 
+            <button>Submit</button>  
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Input Element (Checkbox) -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <input type="checkbox" name="subscribe" id="subscribe">
+                <label for="subscribe"> Subscribe to our newsletter</label>
+                <br>
+                 <!-- For Default Tick Mark -->
+                <input type="checkbox" name="terms" id="terms" checked>
+                <label for="terms"> I agree to the terms and conditions</label>
+                <br>
+                <button>Submit</button>
+            </form>
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Input Element (Radio Button) -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <label> Choose your favorite fruit:</label>
+                <input type="radio" name="fruit" id="apple" value="Apple">
+                <label for="apple"> Apple</label>
+                <br>
+                <input type="radio" name="fruit" id="banana" value="Banana">
+                <label for="banana"> Banana</label>
+                <br>
+                <input type="radio" name="fruit" id="grape" value="Grape">
+                <label for="grape"> Grape</label>
+                <button>Submit</button>
+            </form>
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Input Element (Range) -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <label for="volume">Volume Control:</label>
+                <input type="range" id="volume" name="volume" min="0" max="100" name="vol">
+                <br>
+                <label for="brightness">brightness control</label>
+                <!-- Step for to iNcrese by 10S & Value for default -->
+                <input type="range" id="brightness" name="brightness" min="0" max="100" name="bright" step="10" value="50">
+                <br>
+                <button>Submit</button>
+            </form>
+            
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Select Element (Dropdown Menu) -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <label for="cars">Choose a car:</label>
+                <select name="Cars" id="cars">
+                    <option>select an option</option>
+                    <option value="volvo">Volvo</option>
+                    <option value="bmw">BMW</option>
+                </select>
+                <br>
+                <label for="profession">Choose a car:</label>
+                <select name="profession" id="profession">
+                    <!-- for default value to get selected -->
+                    <option value="Student" selected>Student</option>
+                    <option value="Developer">Developer</option>
+                </select>    
+                <br>
+                <button>Submit</button>
+        </body>
+    </html>
+<hr>
+
+
+                <!-- Text Area -->
+<!DOCTYPE html>
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <title>Form in HTML</title>
+        </head>
+        <body>
+            <form>
+                <label for="message">Your Message:</label>
+                <br>
+                <textarea name="Message" id="message" cols="30" rows="4" placeholder="Write your message here..."></textarea>
+                <br>
+                <button>submit</button>
+            </form>
+        </body>
+    </html>
+<hr>
+
+
+

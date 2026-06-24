@@ -1,0 +1,13 @@
+   /* Color Property */
+h1,h2 {
+    color: purple;
+}
+
+p {
+    color: green;
+}
+
+button {
+    background-color: yellow;
+    color: black;
+}

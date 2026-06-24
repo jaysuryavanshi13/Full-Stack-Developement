@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoAttend Pro Dashboard</title>
+    <!-- Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Boxicons for beautiful icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="dark-theme">
+
+    <!-- Login Screen (Visible initially if not authenticated) -->
+    <div id="loginScreen" class="login-wrapper glass-panel">
+        <div class="login-card">
+            <div class="logo-area">
+                <i class='bx bx-map-pin neon-icon'></i>
+                <h1>GeoAttend <span class="accent-text">Pro</span></h1>
+                <p>Advanced Geofence Attendance</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <i class='bx bx-envelope'></i>
+                    <input type="email" id="email" placeholder="Admin Email" required value="admin@example.com">
+                </div>
+                <div class="input-group">
+                    <i class='bx bx-lock-alt'></i>
+                    <input type="password" id="password" placeholder="Password" required value="password123">
+                </div>
+                <button type="submit" class="btn-primary glow-btn">
+                    <span>Secure Login</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </button>
+            </form>
+        </div>
+        <!-- Decorative Background Elements -->
+        <div class="bg-shape circle-1"></div>
+        <div class="bg-shape circle-2"></div>
+        <div class="bg-shape circle-3"></div>
+    </div>
+
+    <!-- Main App Dashboard (Hidden until logged in) -->
+    <div id="appScreen" class="app-layout hidden">
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <i class='bx bx-map-pin neon-icon'></i>
+                <h2>GeoAttend</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-view="dashboard">
+                    <i class='bx bx-grid-alt'></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-view="users">
+                    <i class='bx bx-user'></i>
+                    <span>Users</span>
+                </a>
+                <a href="#" class="nav-item" data-view="geofences">
+                    <i class='bx bx-map-alt'></i>
+                    <span>Geofences</span>
+                </a>
+                <a href="#" class="nav-item" data-view="attendance">
+                    <i class='bx bx-calendar-check'></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#" class="nav-item" data-view="reports">
+                    <i class='bx bx-bar-chart-alt-2'></i>
+                    <span>Reports</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <a href="#" id="logoutBtn" class="nav-item text-danger">
+                    <i class='bx bx-log-out'></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Header -->
+            <header class="top-header glass-panel">
+                <div class="header-search">
+                    <i class='bx bx-search'></i>
+                    <input type="text" placeholder="Search users or geofences...">
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn notification-btn">
+                        <i class='bx bx-bell'></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=6366f1&color=fff&rounded=true"
+                            alt="Admin Profile">
+                        <div class="user-info">
+                            <span class="user-name">Admin User</span>
+                            <span class="user-role">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dynamic Views Container -->
+            <div id="viewContainer" class="view-container">
+                <!-- Dashboard View (Injected via JS) -->
+                <div id="dashboardView" class="view-section active zoom-in">
+                    <div class="page-header">
+                        <h2>Overview</h2>
+                        <p>Welcome back! Here's what's happening today.</p>
+                    </div>
+
+                    <!-- Stats Grid -->
+                    <div class="stats-grid">
+                        <div class="stat-card glass-panel flex-row">
+                            <div class="stat-icon purple-bg">
+                                <i class='bx bx-user-check'></i>
+                            </div>
+                            <div class="stat-details">
+                                <p class="stat-label">Present Today</p>
+                                <h3 class="stat-value">142</h3>
+                                <p class="stat-trend positive"><i class='bx bx-up-arrow-alt'></i> +12% from yesterday
+                                </p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel flex-row">
+                            <div class="stat-icon blue-bg">
+                                <i class='bx bx-map-alt'></i>
+                            </div>
+                            <div class="stat-details">
+                                <p class="stat-label">Active Geofences</p>
+                                <h3 class="stat-value">8</h3>
+                                <p class="stat-trend neutral"><i class='bx bx-minus'></i> No change</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-panel flex-row">
+                            <div class="stat-icon orange-bg">
+                                <i class='bx bx-user-x'></i>
+                            </div>
+                            <div class="stat-details">
+                                <p class="stat-label">Absent / Leave</p>
+                                <h3 class="stat-value">15</h3>
+                                <p class="stat-trend negative"><i class='bx bx-down-arrow-alt'></i> -3% from last week
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts & Recent Activity -->
+                    <div class="dashboard-bellow">
+                        <div class="map-preview glass-panel">
+                            <div class="section-title">
+                                <h3>Active Zones</h3>
+                                <button class="btn-text">View All <i class='bx bx-chevron-right'></i></button>
+                            </div>
+                            <!-- Mock Map UI -->
+                            <div class="mock-map">
+                                <div class="map-bg"></div>
+                                <div class="radar-pulse"></div>
+                                <div class="map-pin pin-1"><i class='bx bxs-map'></i></div>
+                                <div class="map-pin pin-2"><i class='bx bxs-map'></i></div>
+                                <div class="geo-circle"></div>
+                            </div>
+                        </div>
+
+                        <div class="recent-activity glass-panel">
+                            <div class="section-title">
+                                <h3>Recent Check-ins</h3>
+                            </div>
+                            <ul class="activity-list">
+                                <li class="activity-item">
+                                    <img src="https://ui-avatars.com/api/?name=Sarah+J&background=10b981&color=fff"
+                                        alt="User">
+                                    <div class="act-info">
+                                        <h4>Sarah Jenkins</h4>
+                                        <p>Checked in at Main Office</p>
+                                    </div>
+                                    <span class="act-time">2 mins ago</span>
+                                </li>
+                                <li class="activity-item">
+                                    <img src="https://ui-avatars.com/api/?name=Mike+Ross&background=6366f1&color=fff"
+                                        alt="User">
+                                    <div class="act-info">
+                                        <h4>Mike Ross</h4>
+                                        <p>Checked out of Warehouse A</p>
+                                    </div>
+                                    <span class="act-time">15 mins ago</span>
+                                </li>
+                                <li class="activity-item">
+                                    <img src="https://ui-avatars.com/api/?name=Elon+M&background=f59e0b&color=fff"
+                                        alt="User">
+                                    <div class="act-info">
+                                        <h4>Elon Musk</h4>
+                                        <p>Left geofence perimeter unexpectedly</p>
+                                    </div>
+                                    <span class="act-time text-danger">1 hr ago</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Users View (Placeholder) -->
+                <div id="usersView" class="view-section hidden">
+                    <div class="page-header flex-between">
+                        <div>
+                            <h2>User Management</h2>
+                            <p>Manage employees and attendance records.</p>
+                        </div>
+                        <button class="btn-primary glow-btn"><i class='bx bx-plus'></i> Add User</button>
+                    </div>
+
+                    <div class="glass-panel mt-2">
+                        <table class="premium-table">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Last Check-in</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Sarah+J&background=10b981&color=fff"
+                                                alt="Sarah">
+                                            <span>Sarah Jenkins</span>
+                                        </div>
+                                    </td>
+                                    <td>Developer</td>
+                                    <td><span class="status-badge active">Present</span></td>
+                                    <td>09:02 AM</td>
+                                    <td>
+                                        <button class="icon-btn"><i class='bx bx-edit'></i></button>
+                                        <button class="icon-btn text-danger"><i class='bx bx-trash'></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="user-cell">
+                                            <img src="https://ui-avatars.com/api/?name=Mike+Ross&background=6366f1&color=fff"
+                                                alt="Mike">
+                                            <span>Mike Ross</span>
+                                        </div>
+                                    </td>
+                                    <td>Manager</td>
+                                    <td><span class="status-badge inactive">Away</span></td>
+                                    <td>Yesterday</td>
+                                    <td>
+                                        <button class="icon-btn"><i class='bx bx-edit'></i></button>
+                                        <button class="icon-btn text-danger"><i class='bx bx-trash'></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Other Views will copy the glass-panel design pattern -->
+                <div id="geofencesView" class="view-section hidden">
+                    <div class="page-header flex-between">
+                        <h2>Geofences</h2>
+                        <button class="btn-primary glow-btn"><i class='bx bx-plus'></i> Draw Zone</button>
+                    </div>
+                    <div class="glass-panel placeholder-view mt-2 flex-center">
+                        <i class='bx bx-map mb-1 text-4xl text-purple'></i>
+                        <h3>Interactive Map Loading...</h3>
+                        <p class="text-muted">Work in progress</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
